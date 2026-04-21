@@ -68,8 +68,9 @@ Se entrenaron y compararon los siguientes modelos:
 
 
 ##  Future Work
--Incorporar nuevas variables relevantes.
--Explorar técnicas de segmentación (clustering)
+
+- Incorporar nuevas variables relevantes.
+- Explorar técnicas de segmentación (clustering)
 
 ---
 
