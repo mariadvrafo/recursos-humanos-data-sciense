@@ -1,103 +1,88 @@
-# 🎮 Video Game Sales - Data Science Project
+# Predicción de rotación o abandono de Empleados 
 
-##  Objective
-Develop a machine learning model to predict global video game sales and segment the market to support business decision-making.
+##  Objectivo
+Predecir la probabilidad de que un empleado se vuelva inactivo (rotación / churn).
 
 ---
 
 ## Dataset
-- 1616.325 records
-- Features:
-  - Platform
-  - Genre
-  - Year
-  - Publisher
-  - Regional Sales
+- 3520 registros
+- Características:
+- Género
+- Región
+- Nivel educativo
+- Jornada y Modalidad (remoto/presencial)
+- Estado (activo/inactivo)
+- Función 
+- Área o Departamentos 
+
+Se realizó ingeniería de variables creando:
+
+antiguedad: días desde la fecha de contratación
+  
+---
+
+##  Proceso de datos
+- Limpieza de datos
+- Conversión de fechas
+- Creación de variable objetivo (target)
+- Eliminación de variables con fuga de información (ej: Fecha Baja)
+- Eliminación de identificadores irrelevantes (ID Empleado)
+- Codificación de variables categóricas mediante OneHotEncoder
+- Escalado de variables numéricas
+
+Se utilizó Pipeline y ColumnTransformer para evitar data leakage.
+
 
 ---
 
-##  Data Processing
-- Missing values removal
-- One-hot encoding of categorical variables
-- Feature selection to avoid data leakage
+##  Modelos
+
+
+Se entrenaron y compararon los siguientes modelos:
+
+- Regresión Logística
+- Random Forest
+- XGBoost
+- Gradient Boosting
 
 ---
 
-##  Key Challenge: Data Leakage
+## Resultados
 
-Initial models showed extremely high performance due to the inclusion of regional sales (NA, EU, JP), which directly sum to global sales.
-
-After removing these variables:
-- The model performance dropped significantly
-- Revealing the true complexity of the problem
-
+- Modelo  Regresión Logística se obtuvo ROC-AUC ~0.51
+- Modelo  Random Forest se obtuvo ROC-AUC~0.46
+- Modelo  XGBoost se obtuvo ROC-AUC~0.47
+- Modelo Gradient Boosting se obtuvo ROC-AUC~0.48
 ---
 
-##  Models
+##  Insights
 
-###  Regression
-- Random Forest Regressor  
-- Linear Regression (baseline)
-
-###  Clustering
-- KMeans for market segmentation:
-  - Global hits
-  - Regional successes
-  - Low-performing titles
-
-###  Deep Learning
-- Neural Network with TensorFlow
-- EarlyStopping applied to reduce overfitting
-
+- El modelo solo puede apoyarse en la antigüedad, el resto aporta casi nada.
+- La rotación es bastante pareja (~47% – 53%) en los diferentes departamentos pero el departamento de Finanzas y Contabilidad tiene la mayor tasa de rotación.
+- El trabajo remoto NO reduce la rotación en este dataset.
+- Empleados con mayor formación tienden a permanecer más tiempo en la organización.
+- No se identifican diferencias regionales significativas en la rotación
 ---
 
-## Results (After Fixing Leakage)
 
-- RMSE: ~2.10 
-- RMSE Linear:~1.97
-- R²: ~ -0.03  
-
-=> The low performance indicates that available features are insufficient to fully explain sales.
-
----
-
-##  Key Insights
-
-- Action games dominate global sales, while RPGs are more prominent in Japan
-- Sales show a decline after 2010 (likely due to shift toward digital distribution)
-- The year of release is the most influential variable
-- Publisher impact (e.g., Nintendo) significantly affects performance
-- Sales are influenced by external factors not present in the dataset (marketing, reviews, trends)
-
----
-
-##  Limitations
-
-- Lack of data on marketing, user ratings, and digital sales
-- High dimensionality due to one-hot encoding
-- Limited predictive power with available features
-
----
 
 ##  Future Work
-
-- Feature engineering (grouping categories, reducing dimensionality)
-- Incorporation of external data sources
-- Hyperparameter tuning
-- Deployment of model for real-time predictions
+-Incorporar nuevas variables relevantes
+-Explorar técnicas de segmentación (clustering)
 
 ---
 
-##  Tech Stack
+##  Tecnologías Utilizadas
 
-- Python (Pandas, Scikit-learn, TensorFlow)
-- Power BI
-- TensorBoard
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
 
 ---
 
-##  Conclusion
+##  Conclusión
 
-This project demonstrates the importance of proper data preprocessing, especially avoiding data leakage, and highlights the challenges of building predictive models with limited features.
-
-Rather than focusing only on model performance, this work emphasizes critical thinking, model validation, and real-world applicability.
+El dataset no contiene variables clave necesarias para modelar correctamente la rotación de empleados.
